@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTECH | Catálogo Digital</title>
+<style>
+:root {
+  --dark:#17191d;
+  --dark2:#24272c;
+  --gray:#55585e;
+  --gray2:#92969c;
+  --light:#f2f3f4;
+  --white:#fff;
+  --orange:#f47721;
+  --orange2:#ff913e;
+  --border:#e2e4e7;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--light);color:var(--dark);
+  font-family:Arial,Helvetica,sans-serif;
+}
+button,input,select,textarea{font:inherit}
+header{
+  background:var(--dark);color:white;padding:17px 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:10;
+  border-bottom:3px solid var(--orange);
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--orange)}
+.logo small{display:block;font-size:9px;letter-spacing:2px;color:#aaa;margin-top:4px}
+nav{display:flex;gap:25px}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--orange)}
+.btn{
+  background:var(--orange);border:0;color:white;
+  padding:12px 19px;border-radius:6px;font-weight:bold;
+  cursor:pointer;transition:.2s;
+}
+.btn:hover{background:#df5d0c;transform:translateY(-2px)}
+.hero{
+  background:linear-gradient(110deg,#17191d 45%,#34373d);
+  color:white;padding:85px 8%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:30px;min-height:390px;
+}
+.hero h1{font-size:clamp(38px,5vw,62px);margin:15px 0;line-height:1.1}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#c1c3c7;line-height:1.8;max-width:550px}
+.hero-mark{
+  width:220px;height:220px;border:2px solid var(--orange);
+  border-radius:35px;display:grid;place-items:center;
+  font-size:110px;font-weight:900;color:var(--orange);
+  transform:rotate(-8deg);flex-shrink:0;
+  box-shadow:0 0 55px #f4772125;
+}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--orange);font-weight:bold}
+section.catalog{padding:65px 7%;max-width:1450px;margin:auto}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:15px}
+.heading h2{font-size:32px;margin:10px 0}
+.heading p{color:var(--gray2);font-size:13px}
+.searchbar{
+  display:grid;grid-template-columns:1fr 220px;
+  gap:12px;margin:30px 0 20px;
+}
+.searchbar input,.searchbar select{
+  background:white;border:1px solid var(--border);
+  padding:15px;border-radius:7px;outline-color:var(--orange);
+  width:100%;min-width:0;
+}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.category{
+  padding:9px 16px;border:1px solid #d4d6da;
+  border-radius:30px;background:white;cursor:pointer;
+  color:var(--gray);font-size:12px;
+}
+.category.active,.category:hover{
+  background:var(--dark);color:white;border-color:var(--dark);
+}
+.grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.item{
+  background:white;border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;transition:.25s;
+}
+.item:hover{transform:translateY(-5px);box-shadow:0 12px 28px #17191d16}
+.item-image{
+  height:190px;background:#e4e6e9;
+  display:grid;place-items:center;position:relative;
+  overflow:hidden;
+}
+.item-image img{width:100%;height:100%;object-fit:cover}
+.item-image strong{font-size:45px;color:#b7bbc0}
+.tag{
+  position:absolute;top:12px;left:12px;
+  background:var(--orange);color:white;
+  padding:6px 10px;border-radius:4px;font-size:10px;
+}
+.item-content{padding:18px}
+.item-content h3{font-size:17px;margin:5px 0 10px}
+.item-content p{font-size:12px;color:#777;line-height:1.7;min-height:55px}
+.item-bottom{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;margin-top:15px;
+  border-top:1px solid var(--border);padding-top:14px;
+}
+.price{font-size:15px;font-weight:bold;color:#dc6418}
+.secondary{
+  background:var(--dark);color:white;border:0;
+  border-radius:5px;padding:10px 12px;cursor:pointer;
+}
+.secondary:hover{background:var(--orange)}
+.empty{text-align:center;padding:50px;color:#777}
+.about{
+  background:var(--dark);color:white;padding:65px 8%;
+  display:flex;justify-content:space-between;gap:30px;
+  align-items:center;flex-wrap:wrap;
+}
+.about h2{font-size:30px}
+.about p{max-width:650px;color:#b9bbc0;line-height:1.8}
+.contact{
+  padding:55px 8%;background:white;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap;
+}
+footer{
+  background:#111316;color:#aaa;padding:25px 7%;
+  display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:15px;font-size:12px;
+}
+footer strong{color:var(--orange)}
+.modal{
+  position:fixed;inset:0;background:#000b;z-index:30;
+  display:none;place-items:center;padding:15px;
+}
+.modal.show{display:grid}
+.modal-box{
+  width:min(600px,100%);max-height:90vh;overflow:auto;
+  background:white;border-radius:12px;padding:25px;position:relative;
+}
+.close{
+  position:absolute;right:15px;top:12px;
+  border:0;background:#eee;width:32px;height:32px;
+  border-radius:50%;font-size:20px;cursor:pointer;
+}
+.modal-box h2{margin-top:5px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid label{font-size:11px;font-weight:bold;color:#555}
+.form-grid input,.form-grid textarea{
+  display:block;width:100%;padding:12px;
+  margin-top:7px;border:1px solid var(--border);
+  border-radius:6px;outline-color:var(--orange);
+}
+.form-grid textarea{resize:vertical}
+.cart-list{border-block:1px solid var(--border);margin:15px 0;padding:10px 0}
+.cart-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:12px}
+.remove{border:0;background:#eee;padding:6px 9px;border-radius:4px;cursor:pointer}
+.full{width:100%;margin-top:15px}
+.status{text-align:center;font-size:12px;color:#278657}
+@media(max-width:800px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-mark{width:150px;height:150px;font-size:75px}
+ nav{display:none}
+}
+@media(max-width:550px){
+ header{padding:15px}
+ .hero{padding:50px 22px;display:block}
+ .hero-mark{margin:35px auto 0}
+ section.catalog{padding:45px 15px}
+ .heading{display:block}
+ .searchbar{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ .item-image{height:180px}
+ .form-grid{grid-template-columns:1fr}
+ .about,.contact{padding:40px 22px}
+ footer{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">PRO<span>•</span>TECH
+  <small>ELÉTRICA & SEGURANÇA</small>
+ </div>
+ <nav>
+  <a href="#">Início</a>
+  <a href="#catalogo">Catálogo</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#contato">Contato</a>
+ </nav>
+ <button class="btn" onclick="abrirCarrinho()">Solicitar orçamento (<span id="contador">0</span>)</button>
+</header>
+
+<div class="hero">
+ <div>
+  <div class="eyebrow">SOLUÇÕES ELÉTRICAS E TECNOLOGIA</div>
+  <h1>Energia, proteção<br>e <span>confiança.</span></h1>
+  <p>Conheça nosso catálogo de serviços elétricos e segurança eletrônica. Escolha suas soluções e solicite um orçamento personalizado.</p>
+  <a href="#catalogo"><button class="btn">EXPLORAR CATÁLOGO ↗</button></a>
+ </div>
+ <div class="hero-mark">P<span>•</span></div>
+</div>
+
+<section class="catalog" id="catalogo">
+ <div class="heading">
+  <div>
+   <div class="eyebrow">NOSSAS SOLUÇÕES</div>
+   <h2>Catálogo PROTECH</h2>
+   <p>Encontre o serviço ou material ideal para seu projeto.</p>
+  </div>
+  <span id="status">Conectando à planilha...</span>
+ </div>
+
+ <div class="searchbar">
+  <input id="busca" placeholder="Pesquisar serviço, material ou descrição..." oninput="renderizar()">
+  <select id="filtro" onchange="renderizar()">
+   <option value="">Todas as categorias</option>
+  </select>
+ </div>
+ <div class="categories" id="categorias"></div>
+ <div class="grid" id="produtos"></div>
+ <div class="empty" id="vazio" hidden>Nenhum item encontrado.</div>
+</section>
+
+<section class="about" id="sobre">
+ <div>
+  <div class="eyebrow">SOBRE A EMPRESA</div>
+  <h2>PROTECH — Elétrica & Segurança</h2>
+  <p>Trabalhamos com soluções elétricas e segurança eletrônica, oferecendo atendimento técnico e soluções adequadas às necessidades de cada cliente.</p>
+  <p>Responsável eletrotécnico: Jackson Nascimento.</p>
+ </div>
+ <div class="hero-mark">P<span>•</span></div>
+</section>
+
+<section class="contact" id="contato">
+ <div><div class="eyebrow">FALE CONOSCO</div>
+ <h2>Vamos tirar seu projeto do papel?</h2>
+ <p>Entre em contato com nossa equipe.</p></div>
+ <a href="https://wa.me/5598988292633" target="_blank"><button class="btn">WHATSAPP ↗</button></a>
+</section>
+
+<footer>
+ <strong>PROTECH</strong>
+ <span>Av. Presidente Kennedy</span>
+ <span>protech.eletricabv@gmail.com</span>
+ <span>© PROTECH <span id="ano"></span></span>
+</footer>
+
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <button class="close" onclick="fecharModal()">×</button>
+  <div id="modalConteudo"></div>
+ </div>
+</div>
+
+<script>
+const API_URL="COLE_AQUI_A_URL_DO_APPS_SCRIPT";
+let catalogo=[];
+let carrinho=[];
+let categoriaAtiva="";
+
+const $=id=>document.getElementById(id);
+const escapar=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const moeda=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+function carregar(){
+ if(!API_URL.startsWith("https://script.google.com/")){
+  $("status").textContent="Configure a API do Google Apps Script";
+  $("produtos").innerHTML="<p>Configure a integração para carregar o catálogo.</p>";
+  return;
+ }
+ const cb="protech_"+Date.now();
+ window[cb]=r=>{
+  delete window[cb];
+  if(!r.ok){$("status").textContent="Erro ao carregar catálogo";return;}
+  catalogo=r.items||[];
+  $("status").textContent="Catálogo sincronizado";
+  montarCategorias();renderizar();
+ };
+ const s=document.createElement("script");
+ s.src=API_URL+"?action=catalogo&callback="+cb;
+ s.onerror=()=>$("status").textContent="Falha na conexão";
+ document.body.appendChild(s);
+}
+function montarCategorias(){
+ const cats=[...new Set(catalogo.map(x=>x.Categoria).filter(Boolean))];
+ $("filtro").innerHTML='<option value="">Todas as categorias</option>'+cats.map(c=>`<option>${escapar(c)}</option>`).join("");
+ $("categorias").innerHTML='<button class="category active" onclick="filtrarCategoria(\'\')">Todos</button>'+cats.map(c=>`<button class="category" onclick="filtrarCategoria('${escapar(c).replace(/'/g,"\\'")}')">${escapar(c)}</button>`).join("");
+}
+function filtrarCategoria(c){
+ categoriaAtiva=c;$("filtro").value=c;
+ document.querySelectorAll(".category").forEach(b=>b.classList.toggle("active",b.textContent===(c||"Todos")));
+ renderizar();
+}
+function renderizar(){
+ const q=$("busca").value.toLowerCase();
+ const cat=$("filtro").value;
+ const itens=catalogo.filter(x=>
+  (!cat||x.Categoria===cat)&&
+  (!categoriaAtiva||x.Categoria===categoriaAtiva)&&
+  [x.Descricao,x.Descricao_Detalhada,x.Categoria,x.Tipo].join(" ").toLowerCase().includes(q)
+ );
+ $("produtos").innerHTML=itens.map(x=>`
+ <article class="item">
+  <div class="item-image">
+   ${x.Imagem_URL?`<img src="${escapar(x.Imagem_URL)}" alt="${escapar(x.Descricao)}" onerror="this.remove()">`:"<strong>P•</strong>"}
+   <span class="tag">${escapar(x.Categoria)}</span>
+  </div>
+  <div class="item-content">
+   <h3>${escapar(x.Descricao)}</h3>
+   <p>${escapar(x.Descricao_Detalhada||"Consulte nossa equipe para informações técnicas.")}</p>
+   <div class="item-bottom">
+    <span class="price">${Number(x.Preco_Venda)>0?moeda(x.Preco_Venda):"Sob consulta"}</span>
+    <button class="secondary" onclick="adicionar('${escapar(x.Codigo)}')">+ Solicitar</button>
+   </div>
+   <button class="secondary full" onclick="detalhes('${escapar(x.Codigo)}')">Ver detalhes</button>
+  </div>
+ </article>`).join("");
+ $("vazio").hidden=itens.length>0;
+}
+function adicionar(codigo){
+ const item=catalogo.find(x=>String(x.Codigo)===String(codigo));
+ if(!item)return;
+ const existente=carrinho.find(x=>String(x.Codigo)===String(codigo));
+ existente?existente.qtd++:carrinho.push({...item,qtd:1});
+ atualizarCarrinho();
+}
+function atualizarCarrinho(){
+ $("contador").textContent=carrinho.reduce((a,x)=>a+x.qtd,0);
+}
+function abrirCarrinho(){
+ $("modalConteudo").innerHTML=`
+ <div class="eyebrow">SOLICITAÇÃO DE ORÇAMENTO</div>
+ <h2>Minha solicitação</h2>
+ <div class="cart-list">${carrinho.length?carrinho.map(x=>`
+ <div class="cart-line">
+  <span><b>${escapar(x.Descricao)}</b><br>Quantidade: ${x.qtd}</span>
+  <button class="remove" onclick="remover('${escapar(x.Codigo)}')">Remover</button>
+ </div>`).join(""):"Nenhum item selecionado."}</div>
+ <form id="formPedido" onsubmit="enviarPedido(event)">
+ <div class="form-grid">
+  <label>Nome<input name="nome" required maxlength="120"></label>
+  <label>WhatsApp<input name="telefone" required maxlength="30"></label>
+  <label>E-mail<input name="email" type="email"></label>
+  <label>Local do serviço<input name="local"></label>
+  <label style="grid-column:1/-1">Mensagem<textarea name="mensagem" rows="3"></textarea></label>
+ </div>
+ <button class="btn full" type="submit" id="enviar">ENVIAR SOLICITAÇÃO ↗</button>
+ </form><p class="status" id="retorno"></p>`;
+ $("modal").classList.add("show");
+}
+function remover(codigo){
+ carrinho=carrinho.filter(x=>String(x.Codigo)!==String(codigo));
+ atualizarCarrinho();abrirCarrinho();
+}
+function detalhes(codigo){
+ const x=catalogo.find(i=>String(i.Codigo)===String(codigo));
+ if(!x)return;
+ $("modalConteudo").innerHTML=`
+ <div class="eyebrow">${escapar(x.Categoria)}</div>
+ <h2>${escapar(x.Descricao)}</h2>
+ <p>${escapar(x.Descricao_Detalhada||"Consulte nossa equipe para mais informações.")}</p>
+ <h3 class="price">${Number(x.Preco_Venda)>0?moeda(x.Preco_Venda):"Sob consulta"}</h3>
+ <button class="btn full" onclick="adicionar('${escapar(x.Codigo)}');abrirCarrinho()">ADICIONAR À SOLICITAÇÃO</button>`;
+ $("modal").classList.add("show");
+}
+function fecharModal(){$("modal").classList.remove("show");}
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))fecharModal()});
+
+async function enviarPedido(e){
+ e.preventDefault();
+ if(!carrinho.length){alert("Adicione algum item ao pedido.");return;}
+ const btn=$("enviar");btn.disabled=true;btn.textContent="ENVIANDO...";
+ const f=new FormData(e.target);
+ const dados={
+  nome:f.get("nome"),telefone:f.get("telefone"),
+  email:f.get("email"),local:f.get("local"),
+  mensagem:f.get("mensagem"),
+  itens:carrinho.map(x=>({
+   codigo:x.Codigo,descricao:x.Descricao,
+   categoria:x.Categoria,quantidade:x.qtd,
+   precoReferencia:Number(x.Preco_Venda)||0
+  }))
+ };
+ try{
+  const frame=document.createElement("iframe");
+  const target="pedido_"+Date.now();
+  frame.name=target;frame.hidden=true;document.body.appendChild(frame);
+  const form=document.createElement("form");
+  form.method="POST";form.action=API_URL;form.target=target;form.hidden=true;
+  const input=document.createElement("input");
+  input.name="payload";input.value=JSON.stringify(dados);form.appendChild(input);
+  const action=document.createElement("input");
+  action.name="action";action.value="pedido";form.appendChild(action);
+  document.body.appendChild(form);
+  const resultado=await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(new Error("Tempo esgotado. Confirme o pedido pelo WhatsApp.")),20000);
+   const listener=ev=>{
+    if(ev.source!==frame.contentWindow||ev.data?.type!=="PROTECH_PEDIDO")return;
+    clearTimeout(timer);window.removeEventListener("message",listener);
+    ev.data.ok?resolve(ev.data):reject(new Error(ev.data.message));
+   };
+   window.addEventListener("message",listener);form.submit();
+  });
+  $("retorno").textContent=resultado.message;
+  carrinho=[];atualizarCarrinho();
+  setTimeout(fecharModal,2500);
+ }catch(err){
+  $("retorno").textContent=err.message;
+ }finally{
+  btn.disabled=false;btn.textContent="ENVIAR SOLICITAÇÃO ↗";
+ }
+}
+$("ano").textContent=new Date().getFullYear();
+carregar();
+</script>
+</body>
+</html>
